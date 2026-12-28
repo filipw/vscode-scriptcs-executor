@@ -95,9 +95,9 @@ class ScriptRunner {
     this._outputChannel.clear();
     this._outputChannel.show();
 
-    scriptcs.stdout.on('data', buffer => {
-      // console.log(buffer.toString());
-      this._outputChannel.appendLine(buffer.toString());
+    scriptcs.stdout.setEncoding('utf8');
+    scriptcs.stdout.on('data', text => {
+      this._outputChannel.append(text);
     });
 
     scriptcs.on('close', () => {
